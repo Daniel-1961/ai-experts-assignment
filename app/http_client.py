@@ -23,8 +23,8 @@ class Client:
         api: bool = False,
         headers: Optional[Dict[str, str]] = None,
     ) -> Dict[str, Any]:
-        if headers is None:
-            headers = {}
+       # FIX: Create a shallow copy to prevent mutating the 'headers'
+        headers = dict(headers) if headers is not None else {}
 
         if api:
             if not self.oauth2_token or (
