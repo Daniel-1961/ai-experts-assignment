@@ -43,3 +43,12 @@ def test_api_request_refreshes_when_token_is_dict():
     resp = c.request("GET", "/me", api=True)
 
     assert resp["headers"].get("Authorization") == "Bearer fresh-token"
+def test_request_does_not_mutate_input_headers():
+    
+    client = Client()
+    user_headers = {"X-Test": "Value"}
+    client.request("GET", "/api-endpoint", api=True, headers=user_headers)
+    resp = client.request("GET", "/public-endpoint", api=False, headers=user_headers)
+    
+    assert "Authorization" not in resp["headers"], "Bug: Authorization header leaked into a non-API request"
+    assert "Authorization" not in user_headers, "Bug: The original input dictionary was mutated"
