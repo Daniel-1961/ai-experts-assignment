@@ -1,4 +1,4 @@
-# AI Experts Assignment 3
+# AI Experts Assignment
 
 This repository contains the implementation and test suite for the assignment.  
 The project includes a bug fix in `http_client.py`, additional tests, and Docker setup for reproducibility.
