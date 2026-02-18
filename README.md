@@ -1,65 +1,50 @@
-# AI Experts Assignment (Python)
+# AI Experts Assignment 3
 
-This assignment evaluates your ability to:
+This repository contains the implementation and test suite for the assignment.  
+The project includes a bug fix in `http_client.py`, additional tests, and Docker setup for reproducibility.
 
-- set up a small Python project to run reliably (locally + in Docker),
-- pin dependencies for reproducible installs,
-- write focused tests to reproduce a bug,
-- implement a minimal, reviewable fix.
+## Running Tests Locally
 
-## What you will do
+1. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   # On Linux/Mac
+   source venv/bin/activate
+   # On Windows
+   venv\Scripts\activate
+   ```
 
-### 1) Dockerfile (required)
+2. Install dependencies and run tests:
+   ```bash
+   pip install -r requirements.txt
+   pytest -v
+   ```
 
-Create a `Dockerfile` so the project can run the test suite in a non-interactive, CI-style environment.
+## Running Tests with Docker
 
-Requirements:
+- Make sure Docker Desktop is installed and running.
+- Build the Docker image:
+  ```bash
+  docker build -t ai-experts-assignment .
+  ```
+- Run tests inside the container:
+  ```bash
+  docker run --rm ai-experts-assignment
+  ```
 
-- requirements.txt exists and is used during build (pip install -r requirements.txt)
-- pytest must be included/pinned in requirements.txt
-- The image must run tests by default (use: `CMD ["python", "-m", "pytest", "-v"]`).
-- The build must install dependencies from `requirements.txt`.
+## Files Included
 
-### 2) requirements.txt (required)
+```
+app/http_client.py → Bug fix applied (headers dict copy).
 
-Create a `requirements.txt` with pinned versions, using this format:
+tests/test_http_client.py → Test suite including mutation test.
 
-- `package==x.y.z`
+Dockerfile → Defines reproducible environment, runs tests by default.
 
-### 3) README updates (required)
+requirements.txt → Pinned dependencies.
 
-Update this README to include:
+README.md → Instructions for local and Docker usage.
 
-- how to run the tests locally,
-- how to build and run tests with Docker.
+Explanation.md → Bug description, cause, fix, and uncovered edge case.
+```
 
-### 4) Find + fix a bug (required)
-
-There is a bug somewhere in this repository.
-
-Your tasks:
-
-- Identify the bug through reading code and/or running tests.
-- Write tests that reproduce the bug (tests should fail on the current code).
-- Apply the smallest possible fix to make the tests pass.
-- Keep the change minimal and reviewable (no refactors).
-
-## Constraints
-
-- Keep changes minimal and reviewable.
-- Do not refactor unrelated code.
-- Do not introduce extra tooling unless required.
-- You may add tests and the smallest code change needed to fix the bug.
-
-### 5) EXPLANATION.md (required)
-
-Create `EXPLANATION.md` (max 250 words) containing:
-
-- **What was the bug?**
-- **Why did it happen?**
-- **Why does your fix solve it?**
-- **One realistic case / edge case your tests still don’t cover**
-
-## Submission
-
-- Submit a public GitHub repository URL containing your solution to the Google form link provided.
